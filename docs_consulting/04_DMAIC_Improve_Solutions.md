@@ -1,0 +1,27 @@
+# Phase 4: DMAIC Improve — 10-Model AI/ML/Quant Suite & Empirical OOS Validation
+## Project 2A: Indian Mutual Fund & Stock Risk Watchdog
+
+- **Architecture Rule:** Strict **"One Model = One File"** (`src/models/model01` through `model10`), each with an independent `if __name__ == "__main__":` terminal audit.
+- **Validation Standard:** Strict chronological splits, purged/embargoed forward-label gaps (`20–60` trading days), zero look-ahead leakage, and honest benchmarking against simple linear/naive baselines.
+
+---
+
+## 1. Master 10-Model AI/ML/Quant Scorecard (Empirical Results)
+
+| # | Standalone File | ML / Quant Paradigm | Key Validation / OOS Benchmark Result | Practical Investor / Risk Takeaway |
+| :-: | :--- | :--- | :--- | :--- |
+| **1** | `model01_capm_ridge_beta.py` | OLS vs. Ridge ($L_2$) vs. Lasso ($L_1$) Sector RBSA | 80/20 OOS on *Quantum Value*: **OOS $R^2 = 0.9248$**, RMSE `0.214%`; 93.7% of 63 funds positive Jensen's Alpha (Median `+5.10%`). | Infers true behavioral sector tilts (`Bank β=0.266`, `IT β=0.179`) directly from daily NAVs between SEBI filings. |
+| **2** | `model02_knn_peer_finder.py` | KNN Metric Learning (Euclidean vs. Cosine) | LOO Benchmark ($K=5$): **82.9%** of closest behavioral peers sit under a **different SEBI category** (`76.5%` cross-AMC). | Separates **Redundant Clones** (*Quantum ELSS: `97.48%` overlap*) from **Smart Diversifying Twins** (*SBI Flexi: `20.05%` overlap*). |
+| **3** | `model03_xgb_drawdown_classifier.py` | Embargoed Platt-Calibrated XGBoost + Exact TreeSHAP | Pooled 76K rows: **Logistic Regression (`ROC-AUC 0.6324`, Brier `0.1625`)** beat XGBoost (`0.5558`); **Platt Calibration** cut Brier loss in both pooled & single-fund tests. | Linear models generalize better on smooth cross-sectional risk features; TreeSHAP transparently attributes live crash risk. |
+| **4** | `model04_random_forest_alpha.py` | Embargoed Random Forest Bagging (60D Alpha) + OOS Perm XAI | Unseen 2025–2026 OOS (`3,890` fund-weeks): **Zero-Alpha Naive (`RMSE 4.122%`)** beat RF (`4.272%`) & Ridge (`4.363%`); Rank IC flipped negative (`-0.395`). | **Honest Quant Proof:** Quarterly return-timing inverted during 2025–2026 mean reversion; only `Fund_Mom_120D` generalized in OOS Permutation XAI. |
+| **5** | `model05_pca_kmeans_archetypes.py` | Unsupervised PCA + K-Means Clustering | 2D PCA captured **81.7%** variance (3D: **92.4%**); $K=3$ (`Silhouette 0.442`) isolated **10 Defensive Alpha Anchors** vs. **50 Core Trackers** vs. **3 Low-Beta Laggards**. | Enables true style diversification by pairing funds from different behavioral clusters rather than different AMC logos. |
+| **6** | `model06_isolation_forest_anomalies.py` | Unsupervised Isolation Forest (6 Joint Signals) | Caught **`2` Hidden Multivariate Anomalies** in 476 unseen OOS days missed by Univariate 3σ (including `2025-04-07`: VIX `+9.03`, Severity `75.9/100`); flagged `5/63` live 30D outliers. | Detects joint macro panics and idiosyncratic decoupling shocks invisible to single-metric control limits. |
+| **7** | `model07_garch_volatility.py` | GARCH(1,1) Normal vs. Student-$t$ + Recursive OOS | ARCH-LM `Stat = 354.85` (`p = 0.0000`); **GARCH(1,1)-t (`df = 6.48`)** won OOS **QLIKE (`1.2252`)** & **5D Vol RMSE (`5.15%`)** over Rolling Vol & Static Variance. | Proves fat-tailed volatility clustering (`α+β = 0.9697`, half-life `22.5` days) and enables crash-adaptive Dynamic 95% VaR. |
+| **8** | `model08_hmm_market_regimes.py` | Hamilton Markov-Switching Regimes + OOS Filter | Stress Vol (`39.73%`) = **3.33×** Calm Vol (`11.93%`); Mean India VIX jumps `15.94 -> 29.65`. Zero-leakage 80/20 OOS filter validated `3.25×` vol separation (`37.04%` vs `11.40%`). | Live Nifty 50 Regime: **Calm Bull (`11.6%` Causal Stress Prob)**; ranks all 63 funds as All-Weather Crisis Shields (*PPFAS Flexi lowest full-cycle stress vol at `30.13%`*). |
+| **9** | `model09_mlp_neural_risk.py` | Deep Learning MLP (`64→32→16`) vs. Ridge vs. Naive | **Ridge $L_2$ (`OOS RMSE 3.95%`, $R^2 = 0.448$, `ρ = 0.703`)** beat Naive (`5.15%`) & un-transformed MLP (`6.52%`); XAI proved `NiftyBank_Vol_20D` & `Nifty50_Vol_20D` dominate risk. | Demonstrates disciplined bias-variance diagnostics: extreme COVID skew overfits raw-target MLPs unless log-transformed/strongly regularized. |
+| **10** | `model10_markowitz_monte_carlo.py` | Ledoit-Wolf Markowitz MPT + 10,000-Path Block Bootstrap | 70/30 OOS Backtest (`583` unseen days): **Min-Variance (`Sharpe 0.177`, `MaxDD -11.75%`)** beat Max-Sharpe & Equal Weight. 10K-Path 5Y SIP: P50 **₹9.80L** (`19.7%` XIRR), `92.8%` profit even after `-30%` crash. | Covariance shrinkage + 5-day block bootstrap delivers realistic crash-floor survival probabilities rather than fragile Gaussian assumptions. |
+
+---
+
+## 2. Key Architectural Principle Proven in Phase 4
+**Volatility, Correlation, Overlap, and Regimes are forecastable and controllable (Models 1, 2, 5, 6, 7, 8, 10); short-term quarterly alpha timing is noisy and regime-fragile (Model 4).** Therefore, the India MF Watchdog Console anchors investor recommendations on **low overlap, high statistical capability ($C_{pk}$), Ledoit-Wolf risk optimization, and real-time regime/anomaly alerts** rather than chasing recent 1-year return winners.

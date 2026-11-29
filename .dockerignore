@@ -1,0 +1,15 @@
+# Keep the Cloud Run container ultra-lightweight & clean
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.git/
+.gitignore
+.vscode/
+data/raw_holdings/
+data/raw/
+*.xlsx
+*.xls
+*.log
+.env

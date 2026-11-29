@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India MF &amp; Stock Risk Watchdog — Enterprise AI/ML &amp; Six Sigma Console</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <!-- Sticky Top Brand & Live Six Sigma Health Header -->
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <div class="brand-badge">MF</div>
+        <div>
+          <h1>India Mutual Fund &amp; Stock Risk Watchdog</h1>
+          <p>10 Locked Indian AMCs · DuckDB Lakehouse · 7 Financial Analytics · 10 AI/ML/Quant Models · DMAIC Six Sigma</p>
+        </div>
+      </div>
+      <div class="health-pills" id="health-pills">
+        <span class="pill cyan">Connecting to DuckDB Lakehouse…</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 4-Tab Modular Navigation -->
+  <nav class="tab-bar-wrap">
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="tab1">1. Market Pulse, Returns, SIP &amp; Risk</button>
+      <button class="tab-btn" data-tab="tab2">2. AMC Overlap Watchdog &amp; Fund DNA</button>
+      <button class="tab-btn" data-tab="tab3">3. 10-Model AI/ML &amp; Quant Suite</button>
+      <button class="tab-btn" data-tab="tab4">4. Six Sigma SPC Control &amp; Watchdog Brief</button>
+    </div>
+  </nav>
+
+  <!-- Active Tab Workspace -->
+  <main class="container">
+    <section id="tab1" class="tab-panel active">
+      <div class="loader">Loading Tab 1: Market Pulse, Returns, SIP &amp; Risk…</div>
+    </section>
+
+    <section id="tab2" class="tab-panel">
+      <div class="section-block">
+        <h2>Tab 2 — AMC Overlap Watchdog &amp; 6-Axis Fund DNA</h2>
+        <p style="color:var(--text-secondary);margin-top:8px;">Ready to mount in Step 6B (`frontend/tabs/tab2_overlap_dna.js`).</p>
+      </div>
+    </section>
+
+    <section id="tab3" class="tab-panel">
+      <div class="section-block">
+        <h2>Tab 3 — 10-Model AI/ML &amp; Quant Suite (M01–M10)</h2>
+        <p style="color:var(--text-secondary);margin-top:8px;">Ready to mount in Step 6C (`frontend/tabs/tab3_ai_ml_suite.js`).</p>
+      </div>
+    </section>
+
+    <section id="tab4" class="tab-panel">
+      <div class="section-block">
+        <h2>Tab 4 — Six Sigma SPC Control Charts &amp; Unified Watchdog Brief</h2>
+        <p style="color:var(--text-secondary);margin-top:8px;">Ready to mount in Step 6D (`frontend/tabs/tab4_six_sigma_control.js`).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Project 2A · 100% Free &amp; Open-Source Stack (Python · DuckDB · FastAPI · Plotly.js · Scikit-Learn · XGBoost · ARCH · Statsmodels) · Educational Quantitative Risk Analytics (Not SEBI Investment Advice)
+  </footer>
+
+  <!-- Modular ES6 Bootloader (Lazy-loads each tab on first click) -->
+  <script type="module">
+    import { apiGet } from "/static/ui_helpers.js";
+    import { initTab1 } from "/static/tabs/tab1_market_pulse.js";
+
+    const loadedTabs = { tab1: false, tab2: false, tab3: false, tab4: false };
+
+    async function loadHealthBanner() {
+      try {
+        const h = await apiGet("/api/meta/lakehouse-health");
+        const pills = document.getElementById("health-pills");
+        pills.innerHTML = `
+          <span class="pill green">● DuckDB ${h.database_size_mb} MB</span>
+          <span class="pill cyan">${h.table_counts.dim_amc_profiles} AMCs · ${h.table_counts.dim_schemes} Schemes</span>
+          <span class="pill cyan">NAVs: ${h.nav_date_start} → ${h.nav_date_end}</span>
+          <span class="pill green">Six Sigma: ${h.six_sigma_baseline.dpmo} DPMO (${h.six_sigma_baseline.sigma_level}σ)</span>
+        `;
+      } catch (e) {
+        document.getElementById("health-pills").innerHTML = `<span class="pill rose">API Offline</span>`;
+      }
+    }
+
+    async function activateTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === tabId));
+
+      if (!loadedTabs[tabId]) {
+        loadedTabs[tabId] = true;
+        if (tabId === "tab1") {
+          await initTab1(document.getElementById("tab1"));
+        } else if (tabId === "tab2") {
+          try {
+            const mod = await import("/static/tabs/tab2_overlap_dna.js");
+            await mod.initTab2(document.getElementById("tab2"));
+          } catch (_) { loadedTabs[tabId] = false; }
+        } else if (tabId === "tab3") {
+          try {
+            const mod = await import("/static/tabs/tab3_ai_ml_suite.js");
+            await mod.initTab3(document.getElementById("tab3"));
+          } catch (_) { loadedTabs[tabId] = false; }
+        } else if (tabId === "tab4") {
+          try {
+            const mod = await import("/static/tabs/tab4_six_sigma_control.js");
+            await mod.initTab4(document.getElementById("tab4"));
+          } catch (_) { loadedTabs[tabId] = false; }
+        }
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => activateTab(btn.dataset.tab));
+    });
+
+    loadHealthBanner();
+    activateTab("tab1");
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Python virtual environments & bytecode
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Raw AMC Excel downloads & temporary logs (Silver DuckDB Lakehouse is kept at 4.51 MB)
+data/raw_holdings/
+data/raw/
+*.xlsx
+*.xls
+*.log
+
+# Local IDE & environment secrets
+.vscode/
+.env
+.DS_Store
+Thumbs.db
