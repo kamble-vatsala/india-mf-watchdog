@@ -1,6 +1,10 @@
 # India Mutual Fund & Stock Risk Watchdog (`india-mf-watchdog`)
 ### Enterprise AI/ML, Econometrics, Portfolio Optimization & Six Sigma DMAIC Analytics Platform
 
+> **Live Cloud Run Console (Mumbai `asia-south1`):** [https://india-mf-watchdog-vatsala.cloud.run](https://india-mf-watchdog-vatsala.cloud.run)  
+> **Live Interactive Swagger API Docs (35+ Endpoints):** [https://india-mf-watchdog-vatsala.cloud.run/docs](https://india-mf-watchdog-vatsala.cloud.run/docs)  
+> *(Hosted on zero-cost scale-to-zero Google Cloud Run — first load after idle wakes in ~5 seconds.)*
+
 An end-to-end, 100% free and open-source quantitative risk-monitoring platform auditing **10 Indian Asset Management Companies (Top 5 Giants + Quantum AMC & 4 Boutique Peers)** across **146 Direct-Growth Equity Schemes (63 Diversified + 83 Sectoral/Thematic)**, **NSE Sectoral Benchmarks & India VIX (2019–2026)**, and **SEBI Statutory Monthly Portfolios**.
 
 Built under a strict **Six Sigma Black Belt DMAIC** framework and **"One Model = One File"** modular engineering standard—powered by a **4.51 MB Silver-Layer DuckDB Lakehouse**, a **Modular FastAPI Backend (35+ REST endpoints)**, and a **Dark-Mode 4-Tab Interactive Plotly.js Web Console**.
